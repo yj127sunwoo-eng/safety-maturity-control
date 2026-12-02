@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI 에이전트 관제센터 · 안전성숙도 통합관리 시스템</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='12' fill='none' stroke='%233aa2ff' stroke-width='4'/%3E%3C/svg%3E" />
+</head>
+<body data-mode="real">
+  <div class="demo-banner" id="demo-banner" hidden>
+    <strong>데모 모드</strong> — 화면의 모든 이벤트는 가상입니다. 실제 에이전트 작업이 아닙니다.
+  </div>
+
+  <header class="topbar">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="20" cy="20" r="16" fill="none" stroke="#3aa2ff" stroke-width="2.5" />
+        <circle cx="20" cy="20" r="9" fill="none" stroke="#7cc4ff" stroke-width="1.5" stroke-dasharray="3 3" />
+        <circle cx="20" cy="20" r="3.5" fill="#3aa2ff" />
+      </svg>
+      <div>
+        <div class="proj">안전성숙도 통합관리 시스템</div>
+        <div class="title">AI 에이전트 관제센터 <span class="en">AGENT CONTROL CENTER</span></div>
+      </div>
+    </div>
+    <div class="clock" id="clock">--:--:--</div>
+    <div class="top-right">
+      <div class="conn" id="conn" data-state="checking">
+        <span class="dot"></span>
+        <div>
+          <div class="conn-main" id="conn-main">연결 확인 중</div>
+          <div class="conn-sub" id="conn-sub"></div>
+        </div>
+      </div>
+      <div class="mode-toggle" role="group" aria-label="모드 선택">
+        <a href="./" data-mode="real">실시간</a>
+        <a href="./?mode=demo" data-mode="demo">데모</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="col left">
+      <section class="panel">
+        <h2><span class="ko">프로젝트 진행현황</span><span class="en">PROJECT</span></h2>
+        <div id="p-progress"></div>
+      </section>
+      <section class="panel">
+        <h2><span class="ko">모듈별 개발 단계</span><span class="en">MODULES</span></h2>
+        <div id="p-modules"></div>
+      </section>
+      <section class="panel grow">
+        <h2><span class="ko">실시간 이벤트</span><span class="en">LIVE EVENTS</span><span class="count" id="ev-count"></span></h2>
+        <ol class="feed" id="p-events"></ol>
+      </section>
+    </aside>
+
+    <section class="col center">
+      <div class="stage-wrap">
+        <svg id="stage" viewBox="0 0 1000 640" preserveAspectRatio="xMidYMid meet" role="img" aria-label="에이전트 작업 현황"></svg>
+        <div class="demo-watermark" aria-hidden="true">DEMO</div>
+        <div class="stage-bar">
+        <div class="stage-note" id="stage-note" hidden></div>
+        <div class="demo-controls" id="demo-controls" hidden>
+          <button id="demo-play" type="button">일시정지</button>
+          <button id="demo-restart" type="button">처음부터</button>
+          <label>속도
+            <select id="demo-speed">
+              <option value="0.5">0.5배</option>
+              <option value="1" selected>1배</option>
+              <option value="2">2배</option>
+              <option value="4">4배</option>
+            </select>
+          </label>
+          <span id="demo-step" class="demo-step"></span>
+        </div>
+        <div class="legend">
+          <span><i class="lg blue"></i>진행 중</span>
+          <span><i class="lg green"></i>완료</span>
+          <span><i class="lg orange"></i>승인 대기</span>
+          <span><i class="lg red"></i>오류</span>
+          <span><i class="lg gray"></i>대기</span>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="col right">
+      <section class="panel">
+        <h2><span class="ko">에이전트 상태</span><span class="en">AGENTS</span></h2>
+        <div id="p-agents"></div>
+      </section>
+      <section class="panel">
+        <h2><span class="ko">오류 알림</span><span class="en">ERRORS</span><span class="count" id="err-count"></span></h2>
+        <div id="p-errors"></div>
+      </section>
+      <section class="panel grow">
+        <h2><span class="ko">승인 대기</span><span class="en">APPROVALS</span></h2>
+        <div id="p-approvals"></div>
+      </section>
+    </aside>
+  </main>
+
+  <footer class="bottom">
+    <section class="panel">
+      <h2><span class="ko">작업 결과물</span><span class="en">OUTPUTS</span></h2>
+      <div id="p-outputs" class="two-col"></div>
+    </section>
+    <section class="panel">
+      <h2><span class="ko">최근 작업 기록</span><span class="en">RUN HISTORY</span></h2>
+      <div id="p-runs"></div>
+    </section>
+    <section class="panel">
+      <h2><span class="ko">테스트 결과</span><span class="en">TESTS</span></h2>
+      <div id="p-tests"></div>
+    </section>
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
